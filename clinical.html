@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأدوات السريرية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">Nutrition Clinical Intelligence</div>
+      <nav>
+        <a href="index.html">التحقق من الكود</a>
+        <a href="admin.html">لوحة الإدارة</a>
+        <a href="nutrition.html">أداة التحليل الغذائي</a>
+        <a href="clinical.html" class="active">الأدوات السريرية</a>
+        <a href="about.html">المصادر</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header>
+        <div>
+          <h1>الأدوات السريرية</h1>
+          <p>مجموعة أدوات سريرية لتقييم نقص العناصر، احتياجات RDA، النسبة المئوية للقيم اليومية، وتخطيط الحمية.</p>
+        </div>
+      </header>
+
+      <section class="panel card">
+        <h2>Nutrient Deficiency Risk Finder</h2>
+        <p>أدخل الأعراض لتلقي توصية بنقص غذائي محتمل بناء على الأدلة العلمية.</p>
+        <textarea id="symptomsInput" rows="4" placeholder="مثل: تعب، ضعف، تساقط شعر"></textarea>
+        <button id="symptomsButton" class="button primary">تقييم الأعراض</button>
+        <div class="alert info hidden" id="symptomsResult"></div>
+      </section>
+
+      <section class="panel card grid-2">
+        <div>
+          <h2>RDA Calculator</h2>
+          <label for="ageInput">العمر</label>
+          <input id="ageInput" type="number" min="1" value="30" />
+          <label for="genderSelect">الجنس</label>
+          <select id="genderSelect"><option value="female">أنثى</option><option value="male">ذكر</option></select>
+          <label for="weightInput">الوزن (كجم)</label>
+          <input id="weightInput" type="number" min="1" value="70" />
+          <label for="activitySelect">مستوى النشاط</label>
+          <select id="activitySelect">
+            <option value="sedentary">قليل الحركة</option>
+            <option value="light">نشاط خفيف</option>
+            <option value="moderate">نشاط متوسط</option>
+            <option value="active">نشاط عالي</option>
+          </select>
+          <button id="rdaButton" class="button secondary">احسب الاحتياج</button>
+          <div class="alert info hidden" id="rdaResult"></div>
+        </div>
+        <div>
+          <h2>% Daily Value Calculator</h2>
+          <label for="nutrientNameInput">اسم العنصر</label>
+          <input id="nutrientNameInput" type="text" placeholder="مثل: protein, iron" />
+          <label for="nutrientAmountInput">الكمية (بالجرام أو ملجم)</label>
+          <input id="nutrientAmountInput" type="number" min="0" value="0" />
+          <button id="dvButton" class="button secondary">احسب النسبة</button>
+          <div class="alert info hidden" id="dvResult"></div>
+        </div>
+      </section>
+
+      <section class="panel card">
+        <h2>Diet Planning Tool</h2>
+        <label for="dietTypeSelect">نوع الحمية</label>
+        <select id="dietTypeSelect">
+          <option value="lowCarb">Low carb</option>
+          <option value="highProtein">High protein</option>
+          <option value="renal">Renal diet</option>
+          <option value="diabetic">Diabetic diet</option>
+        </select>
+        <button id="dietPlanButton" class="button primary">أنشئ خطة النظام الغذائي</button>
+        <div class="plan-output hidden" id="dietPlanOutput"></div>
+      </section>
+
+      <section class="panel card slim-card">
+        <h2>المراجع السريرية</h2>
+        <p>التحليلات مبنية على RDA وDRI وWHO، وتعتمد بيانات الأغذية على USDA FoodData Central.</p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initClinicalTools } from './app.js';
+    initClinicalTools();
+  </script>
+</body>
+</html>

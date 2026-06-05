@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة - نظام الاشتراكات</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">Nutrition Clinical Intelligence</div>
+      <nav>
+        <a href="index.html">التحقق من الكود</a>
+        <a href="admin.html" class="active">لوحة الإدارة</a>
+        <a href="nutrition.html">أداة التحليل الغذائي</a>
+        <a href="clinical.html">الأدوات السريرية</a>
+        <a href="about.html">المصادر</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header>
+        <div>
+          <h1>لوحة إدارة الاشتراكات</h1>
+          <p>إدارة الأكواد، إنشاء الاشتراكات، وحساب الإحصائيات الخاصة بالمنصة.</p>
+        </div>
+      </header>
+
+      <section class="panel dashboard-grid">
+        <div class="metric-card">
+          <span>المشتركون النشطون</span>
+          <strong id="activeCount">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>المنتهون</span>
+          <strong id="expiredCount">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>إجمالي الاشتراكات</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>الاشتراكات حسب النوع</span>
+          <div id="typeSummary" class="summary-list"></div>
+        </div>
+      </section>
+
+      <section class="panel card">
+        <form id="subscriptionForm" class="form-grid">
+          <label for="customerName">اسم المشترك</label>
+          <input id="customerName" type="text" placeholder="اسم العميل" />
+
+          <label for="subscriptionType">نوع الاشتراك</label>
+          <select id="subscriptionType">
+            <option value="7 أيام">7 أيام</option>
+            <option value="30 يوم">30 يوم</option>
+            <option value="90 يوم">90 يوم</option>
+            <option value="365 يوم">365 يوم</option>
+          </select>
+
+          <label for="subscriptionDuration">مدة الاشتراك (يوم)</label>
+          <input id="subscriptionDuration" type="number" value="30" min="1" />
+
+          <label for="subscriptionStatus">الحالة</label>
+          <select id="subscriptionStatus">
+            <option value="active">Active</option>
+            <option value="expired">Expired</option>
+          </select>
+
+          <button type="submit" class="button primary">إنشاء اشتراك جديد</button>
+        </form>
+      </section>
+
+      <section class="panel card filter-panel">
+        <div>
+          <label for="statusFilter">فلترة الحالة</label>
+          <select id="statusFilter">
+            <option value="all">كل الحالات</option>
+            <option value="active">نشط</option>
+            <option value="expired">منتهي</option>
+          </select>
+        </div>
+        <div>
+          <label for="typeFilter">نوع الاشتراك</label>
+          <select id="typeFilter">
+            <option value="all">كل الأنواع</option>
+            <option value="7 أيام">7 أيام</option>
+            <option value="30 يوم">30 يوم</option>
+            <option value="90 يوم">90 يوم</option>
+            <option value="365 يوم">365 يوم</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel card" id="tablePanel">
+        <table>
+          <thead>
+            <tr>
+              <th>الكود</th>
+              <th>اسم العميل</th>
+              <th>النوع</th>
+              <th>المدة</th>
+              <th>الحالة</th>
+              <th>تاريخ الإنشاء</th>
+              <th>تاريخ الانتهاء</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="subscriptionTable"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initAdminPanel } from './app.js';
+    initAdminPanel();
+  </script>
+</body>
+</html>

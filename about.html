@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حول المنصة - المصادر العلمية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">Nutrition Clinical Intelligence</div>
+      <nav>
+        <a href="index.html">التحقق من الكود</a>
+        <a href="admin.html">لوحة الإدارة</a>
+        <a href="nutrition.html">أداة التحليل الغذائي</a>
+        <a href="clinical.html">الأدوات السريرية</a>
+        <a href="about.html" class="active">المصادر</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header>
+        <div>
+          <h1>المصادر العلمية</h1>
+          <p>تستند هذه المنصة إلى مصادر بحثية موثوقة مع تركيز على USDA FoodData Central وRDA/DRI.</p>
+        </div>
+      </header>
+
+      <section class="panel card">
+        <h2>المصادر الرئيسية</h2>
+        <ul class="source-list">
+          <li><strong>USDA FoodData Central</strong> - المصدر الأساسي لبيانات العناصر الغذائية. <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer">fdc.nal.usda.gov</a></li>
+          <li><strong>Recommended Dietary Allowances (RDA)</strong> - معايير الجرعات اليومية الموصى بها للفيتامينات والمعادن.</li>
+          <li><strong>Dietary Reference Intakes (DRI)</strong> - إرشادات الكمية الغذائية للبالغين والأطفال.</li>
+          <li><strong>WHO Nutrition Guidelines</strong> - توصيات منظمة الصحة العالمية للتغذية الصحية.</li>
+        </ul>
+      </section>
+
+      <section class="panel card">
+        <h2>كيفية عمل قاعدة البيانات</h2>
+        <p>تُدخل البيانات الغذائية بواسطتك عبر سكربت الاستيراد <code>import-foods.js</code> الذي يستدعي USDA API ويخزن النتائج في جدول <code>foods</code> داخل Supabase.</p>
+      </section>
+
+      <section class="panel card slim-card">
+        <h2>إعداد Supabase</h2>
+        <p>أنشئ مشروع Supabase وفعّل قاعدة بيانات PostgreSQL ثم أنشئ الجداول التالية:</p>
+        <pre>
+          subscriptions:
+            - code (text, primary key)
+            - customer_name (text)
+            - subscription_type (text)
+            - duration_days (int)
+            - created_at (timestamp)
+            - expires_at (timestamp)
+            - status (text)
+
+          foods:
+            - id (int, primary key)
+            - food_name (text)
+            - calories (numeric)
+            - protein (numeric)
+            - fat (numeric)
+            - carbohydrates (numeric)
+            - fiber (numeric)
+            - sugar (numeric)
+            - iron (numeric)
+            - calcium (numeric)
+            - magnesium (numeric)
+            - potassium (numeric)
+            - sodium (numeric)
+            - zinc (numeric)
+            - phosphorus (numeric)
+            - copper (numeric)
+            - selenium (numeric)
+            - manganese (numeric)
+            - vitamin_a (numeric)
+            - vitamin_c (numeric)
+            - vitamin_d (numeric)
+            - vitamin_e (numeric)
+            - vitamin_k (numeric)
+            - vitamin_b1 (numeric)
+            - vitamin_b2 (numeric)
+            - vitamin_b3 (numeric)
+            - vitamin_b5 (numeric)
+            - vitamin_b6 (numeric)
+            - vitamin_b7 (numeric)
+            - vitamin_b9 (numeric)
+            - vitamin_b12 (numeric)
+        </pre>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

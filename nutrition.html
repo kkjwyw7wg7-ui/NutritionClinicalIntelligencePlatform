@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أداة التحليل الغذائي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">Nutrition Clinical Intelligence</div>
+      <nav>
+        <a href="index.html">التحقق من الكود</a>
+        <a href="admin.html">لوحة الإدارة</a>
+        <a href="nutrition.html" class="active">أداة التحليل الغذائي</a>
+        <a href="clinical.html">الأدوات السريرية</a>
+        <a href="about.html">المصادر</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header>
+        <div>
+          <h1>أداة التحليل الغذائي</h1>
+          <p>ابحث في قاعدة بيانات USDA FoodData Central، قارن الأغذية، وحلل الوجبات بسهولة.</p>
+        </div>
+      </header>
+
+      <section class="panel card grid-2">
+        <div>
+          <h2>بحث باسم الغذاء</h2>
+          <div class="form-row">
+            <input id="foodSearchInput" type="text" placeholder="اكتب اسم الغذاء" />
+            <button id="foodSearchButton" class="button primary">بحث</button>
+          </div>
+        </div>
+        <div>
+          <h2>بحث حسب عنصر غذائي</h2>
+          <div class="form-row">
+            <select id="nutrientSearchSelect">
+              <option value="iron">Iron</option>
+              <option value="calcium">Calcium</option>
+              <option value="potassium">Potassium</option>
+              <option value="protein">Protein</option>
+              <option value="fiber">Fiber</option>
+              <option value="sugar">Sugar</option>
+            </select>
+            <button id="nutrientSearchButton" class="button secondary">ابحث</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel card filter-panel">
+        <div><button class="button small" data-filter="highProtein">High Protein</button></div>
+        <div><button class="button small" data-filter="highIron">High Iron</button></div>
+        <div><button class="button small" data-filter="highCalcium">High Calcium</button></div>
+        <div><button class="button small" data-filter="highPotassium">High Potassium</button></div>
+        <div><button class="button small" data-filter="lowSodium">Low Sodium</button></div>
+        <div><button class="button small" data-filter="lowSugar">Low Sugar</button></div>
+        <div><button class="button small" data-filter="highFiber">High Fiber</button></div>
+      </section>
+
+      <section class="panel card">
+        <h2>نتائج البحث</h2>
+        <div id="foodResults" class="results-grid"></div>
+      </section>
+
+      <section class="panel card">
+        <h2>مقارنة الأغذية</h2>
+        <p>اختر حتى 5 أغذية للمقارنة.</p>
+        <div class="form-row compare-row">
+          <input id="compareInput" type="text" placeholder="اكتب اسم الغذاء وأضفه" />
+          <button id="addCompareButton" class="button secondary">أضف للمقارنة</button>
+        </div>
+        <div id="compareList" class="compare-list"></div>
+        <div class="responsive-table"><table><thead><tr><th>الغذاء</th><th>السعرات</th><th>بروتين</th><th>دهون</th><th>كربوهيدرات</th><th>ألياف</th><th>حديد</th><th>كالسيوم</th><th>بوتاسيوم</th></tr></thead><tbody id="compareTableBody"></tbody></table></div>
+      </section>
+
+      <section class="panel card">
+        <h2>محلل الوجبة</h2>
+        <p>اكتب مجموعة أطعمة مفصولة بفواصل وسيقوم النظام بحساب إجمالي العناصر الغذائية.</p>
+        <textarea id="mealInput" rows="4" placeholder="مثل: تفاح، دجاج، سلطة خس"></textarea>
+        <button id="analyzeMealButton" class="button primary">حلل الوجبة</button>
+        <div class="meal-summary hidden" id="mealSummary">
+          <h3>ملخص الوجبة</h3>
+          <div class="summary-grid">
+            <div><span>السعرات</span><strong id="mealCalories">0</strong></div>
+            <div><span>البروتين</span><strong id="mealProtein">0</strong></div>
+            <div><span>الدهون</span><strong id="mealFat">0</strong></div>
+            <div><span>الكربوهيدرات</span><strong id="mealCarbs">0</strong></div>
+            <div><span>الألياف</span><strong id="mealFiber">0</strong></div>
+            <div><span>الحديد</span><strong id="mealIron">0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel card slim-card">
+        <h2>المصدر</h2>
+        <p>جميع البيانات الغذائية مأخوذة من USDA FoodData Central ودليل RDA/DRI.</p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initNutritionTools } from './app.js';
+    initNutritionTools();
+  </script>
+</body>
+</html>
